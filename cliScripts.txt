@@ -1,0 +1,7 @@
+
+### Builds a zip file of the current repo ###
+Get-ChildItem -Path . -Recurse -Exclude ".git", "*node_modules/aws-sdk/*", "pnpm-lock.yaml", "*.zip*", "package-lock.json","yarn.lock" |
+Compress-Archive -DestinationPath lambda.zip -Force
+
+### deploy to 
+aws lambda update-function-code --function-name humanoid-job-processor --zip-file fileb://lambda.zip
